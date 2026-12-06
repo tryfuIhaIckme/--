@@ -1,0 +1,11 @@
+image_path,scene_id,camera_id,group_id,patch_kind,component_target,rebar_exposure_corrosion,poorly_vibrated_concrete,brick_spalling_leschadki,mortar_joint_pustoshovka,is_synthetic,split,weathering_score
+C:\Users\Erdeni\Downloads\ПД\outputs\stage1_data\patches\test_column_cam_001_global.png,test_column,cam_001,test_column,global,2,0.0,0.0,0.0,0.0,True,train,
+C:\Users\Erdeni\Downloads\ПД\outputs\stage1_data\patches\test_column_cam_001_tile_1.png,test_column,cam_001,test_column,tile_1,2,0.0,0.0,0.0,0.0,True,train,0.4921
+C:\Users\Erdeni\Downloads\ПД\outputs\stage1_data\patches\test_column_cam_001_tile_2.png,test_column,cam_001,test_column,tile_2,2,0.0,0.0,0.0,0.0,True,train,0.387
+C:\Users\Erdeni\Downloads\ПД\outputs\stage1_data\patches\test_column_cam_001_tile_3.png,test_column,cam_001,test_column,tile_3,2,0.0,0.0,0.0,0.0,True,train,0.3884
+C:\Users\Erdeni\Downloads\ПД\outputs\stage1_data\patches\test_column_cam_001_tile_4.png,test_column,cam_001,test_column,tile_4,2,0.0,0.0,0.0,0.0,True,train,0.3428
+C:\Users\Erdeni\Downloads\ПД\outputs\stage1_data\patches\test_column_cam_001_global.png,test_column,cam_001,test_column,global,2,0.0,0.0,0.0,0.0,True,val_synth,
+C:\Users\Erdeni\Downloads\ПД\outputs\stage1_data\patches\test_column_cam_001_tile_1.png,test_column,cam_001,test_column,tile_1,2,0.0,0.0,0.0,0.0,True,val_synth,0.4921
+C:\Users\Erdeni\Downloads\ПД\outputs\stage1_data\patches\test_column_cam_001_tile_2.png,test_column,cam_001,test_column,tile_2,2,0.0,0.0,0.0,0.0,True,val_synth,0.387
+C:\Users\Erdeni\Downloads\ПД\outputs\stage1_data\patches\test_column_cam_001_tile_3.png,test_column,cam_001,test_column,tile_3,2,0.0,0.0,0.0,0.0,True,val_synth,0.3884
+C:\Users\Erdeni\Downloads\ПД\outputs\stage1_data\patches\test_column_cam_001_tile_4.png,test_column,cam_001,test_column,tile_4,2,0.0,0.0,0.0,0.0,True,val_synth,0.3428

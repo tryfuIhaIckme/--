@@ -78,15 +78,11 @@ def export_bundle(
         dummy_input,
         str(onnx_path),
         export_params=True,
-        opset_version=17,
+        opset_version=18,
         do_constant_folding=True,
         input_names=["input"],
         output_names=["defect_logits", "component_logits"],
-        dynamic_axes={
-            "input": {0: "batch_size"},
-            "defect_logits": {0: "batch_size"},
-            "component_logits": {0: "batch_size"},
-        },
+        dynamic_shapes={"x": {0: torch.export.Dim("batch_size", min=1, max=64)}},
     )
 
     onnx_model = onnx.load(str(onnx_path))

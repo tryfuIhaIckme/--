@@ -1,0 +1,56 @@
+{
+  "component": {
+    "label": "rc_column",
+    "confidence": 0.9398,
+    "probabilities": {
+      "rc_slab": 0.0358,
+      "rc_beam": 0.006,
+      "rc_column": 0.9398,
+      "brick_wall": 0.0184
+    }
+  },
+  "defects": {
+    "probabilities": {
+      "rebar_exposure_corrosion": 0.6925,
+      "poorly_vibrated_concrete": 0.9503,
+      "brick_spalling_leschadki": 0.9016,
+      "mortar_joint_pustoshovka": 0.6962
+    },
+    "flags": {
+      "rebar_exposure_corrosion": false,
+      "poorly_vibrated_concrete": true,
+      "brick_spalling_leschadki": true,
+      "mortar_joint_pustoshovka": false
+    },
+    "is_intact_normal": false,
+    "winning_tiles": {
+      "rebar_exposure_corrosion": 3,
+      "poorly_vibrated_concrete": 0,
+      "brick_spalling_leschadki": 3,
+      "mortar_joint_pustoshovka": 3
+    }
+  },
+  "mapped_categories": [
+    "rc_column: недостаточно провибрированный бетон / раковины",
+    "Стены из кирпича: разрушение лещадками"
+  ],
+  "uncertainty": {
+    "low_confidence": true,
+    "is_ood": false,
+    "gray_zone_defects": [
+      "brick_spalling_leschadki"
+    ],
+    "warning": "Низкая уверенность модели / Неизвестный тип конструкции — требуется верификация инженером."
+  },
+  "gradcam": {
+    "target_defect": "poorly_vibrated_concrete",
+    "winning_tile_index": 0,
+    "winning_tile_kind": "global",
+    "winning_tile_box": [
+      0,
+      0,
+      2560,
+      1440
+    ]
+  }
+}

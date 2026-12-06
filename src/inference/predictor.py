@@ -188,6 +188,18 @@ class DefectPredictor:
                 "winning_tiles": {
                     name: int(winning_tiles[k]) for k, name in enumerate(self.defect_names)
                 },
+                "per_tile_probabilities": [
+                    {
+                        "tile_index": int(b.index),
+                        "tile_kind": b.kind,
+                        "box": [b.x1, b.y1, b.x2, b.y2],
+                        "probabilities": {
+                            name: round(float(tile_defect_probs[b.index, k]), 4)
+                            for k, name in enumerate(self.defect_names)
+                        },
+                    }
+                    for b in boxes
+                ],
             },
             "mapped_categories": categories,
             "uncertainty": {

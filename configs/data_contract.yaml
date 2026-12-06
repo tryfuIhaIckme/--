@@ -1,0 +1,33 @@
+# Контракт данных (Этап 1)
+classes:
+  defects:
+    - "rebar_exposure_corrosion"
+    - "poorly_vibrated_concrete"
+    - "brick_spalling_leschadki"
+    - "mortar_joint_pustoshovka"
+  components:
+    - "rc_slab"
+    - "rc_beam"
+    - "rc_column"
+    - "brick_wall"
+
+# Соответствие Pass Index (IndexMA) из масок Blender классам дефектов
+mask_pass_index:
+  intact_concrete: 1
+  intact_brick: 2
+  intact_mortar: 3
+  concrete_spalling: 10
+  exposed_rebar_rust: 11
+  poorly_vibrated_concrete: 12
+  brick_spalling_leschadki: 13
+  mortar_joint_pustoshovka: 14
+
+extraction:
+  patch_output_size: 384
+  visibility_threshold: 0.003 # alpha_min >= 0.3% площади кропа
+  max_depth_meters: 4.0
+  crop_scales: [512, 768]
+  splits:
+    train: 0.70
+    val_synth: 0.15
+    test_synth: 0.15
