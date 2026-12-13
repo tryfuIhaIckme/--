@@ -1,0 +1,203 @@
+{
+  "best_weights_path": "outputs\\stage2_render_v02\\best_model_weights.safetensors",
+  "best_monitor_macro_f1": 0.5,
+  "frequency_perturbation_check": {
+    "clean_macro_f1": 0.5,
+    "perturbed_macro_f1": 0.5,
+    "drop": 0.0,
+    "warning": false
+  },
+  "history": [
+    {
+      "phase": 1,
+      "epoch": 1,
+      "train": {
+        "loss": 0.5012,
+        "loss_defect": 0.307,
+        "loss_component": 0.6472
+      },
+      "val_synth": {
+        "macro_f1_defects": 0.5,
+        "macro_f1_components": 0.5,
+        "balanced_accuracy_components": 1.0,
+        "subset_accuracy_exact_match": 1.0,
+        "map_pr_auc": 0.5,
+        "per_class_defects": {
+          "rebar_exposure_corrosion": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "ap": 0.0
+          },
+          "poorly_vibrated_concrete": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "ap": 1.0
+          },
+          "brick_spalling_leschadki": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "ap": 1.0
+          },
+          "mortar_joint_pustoshovka": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "ap": 0.0
+          }
+        },
+        "loss": 0.162
+      },
+      "val_canary": null
+    },
+    {
+      "phase": 2,
+      "epoch": 1,
+      "train": {
+        "loss": 0.1809,
+        "loss_defect": 0.0502,
+        "loss_component": 0.4355
+      },
+      "val_synth": {
+        "macro_f1_defects": 0.5,
+        "macro_f1_components": 0.5,
+        "balanced_accuracy_components": 1.0,
+        "subset_accuracy_exact_match": 1.0,
+        "map_pr_auc": 0.5,
+        "per_class_defects": {
+          "rebar_exposure_corrosion": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "ap": 0.0
+          },
+          "poorly_vibrated_concrete": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "ap": 1.0
+          },
+          "brick_spalling_leschadki": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "ap": 1.0
+          },
+          "mortar_joint_pustoshovka": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "ap": 0.0
+          }
+        },
+        "loss": 0.108
+      },
+      "val_canary": null,
+      "early_stopping": {
+        "is_best": true,
+        "shortcut_warning": false,
+        "should_stop": false
+      }
+    },
+    {
+      "phase": 2,
+      "epoch": 2,
+      "train": {
+        "loss": 0.1323,
+        "loss_defect": 0.0164,
+        "loss_component": 0.3863
+      },
+      "val_synth": {
+        "macro_f1_defects": 0.5,
+        "macro_f1_components": 0.5,
+        "balanced_accuracy_components": 1.0,
+        "subset_accuracy_exact_match": 1.0,
+        "map_pr_auc": 0.5,
+        "per_class_defects": {
+          "rebar_exposure_corrosion": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "ap": 0.0
+          },
+          "poorly_vibrated_concrete": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "ap": 1.0
+          },
+          "brick_spalling_leschadki": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "ap": 1.0
+          },
+          "mortar_joint_pustoshovka": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "ap": 0.0
+          }
+        },
+        "loss": 0.1053
+      },
+      "val_canary": null,
+      "early_stopping": {
+        "is_best": false,
+        "shortcut_warning": false,
+        "should_stop": false
+      }
+    },
+    {
+      "phase": 2,
+      "epoch": 3,
+      "train": {
+        "loss": 0.1299,
+        "loss_defect": 0.0167,
+        "loss_component": 0.377
+      },
+      "val_synth": {
+        "macro_f1_defects": 0.5,
+        "macro_f1_components": 0.5,
+        "balanced_accuracy_components": 1.0,
+        "subset_accuracy_exact_match": 1.0,
+        "map_pr_auc": 0.5,
+        "per_class_defects": {
+          "rebar_exposure_corrosion": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "ap": 0.0
+          },
+          "poorly_vibrated_concrete": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "ap": 1.0
+          },
+          "brick_spalling_leschadki": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "ap": 1.0
+          },
+          "mortar_joint_pustoshovka": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "ap": 0.0
+          }
+        },
+        "loss": 0.106
+      },
+      "val_canary": null,
+      "early_stopping": {
+        "is_best": false,
+        "shortcut_warning": false,
+        "should_stop": false
+      }
+    }
+  ]
+}

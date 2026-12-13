@@ -74,6 +74,7 @@ def extract_patches_for_scene(
     pass_cfg: Dict[str, int],
     patch_size: int = 384,
     visibility_threshold: float = 0.003,
+    fallback_defect_vector: Optional[List[float]] = None,
 ) -> List[Dict[str, object]]:
     """
     Нарезает глобальный вид + локальные патчи из одного high-res рендера.
@@ -96,7 +97,12 @@ def extract_patches_for_scene(
     # 1. Глобальный вид
     global_path = patches_dir / f"{prefix}_global.png"
     _save_global_view(img, global_path, size=patch_size)
-    global_vec = compute_defect_vector_from_mask(mask_full, pass_cfg, visibility_threshold)
+    if mask_full is not None:
+        global_vec = compute_defect_vector_from_mask(mask_full, pass_cfg, visibility_threshold)
+    elif fallback_defect_vector is not None:
+        global_vec = list(fallback_defect_vector)
+    else:
+        global_vec = [0.0, 0.0, 0.0, 0.0]
     rows.append(
         {
             "image_path": str(global_path),
@@ -129,7 +135,12 @@ def extract_patches_for_scene(
         crop_img.save(crop_path)
 
         mask_crop = mask_full[y1:y2, x1:x2] if mask_full is not None else None
-        vec = compute_defect_vector_from_mask(mask_crop, pass_cfg, visibility_threshold)
+        if mask_crop is not None:
+            vec = compute_defect_vector_from_mask(mask_crop, pass_cfg, visibility_threshold)
+        elif fallback_defect_vector is not None:
+            vec = list(fallback_defect_vector)
+        else:
+            vec = [0.0, 0.0, 0.0, 0.0]
         weather_mean = (
             float(np.mean(weather_full[y1:y2, x1:x2])) / 255.0
             if weather_full is not None

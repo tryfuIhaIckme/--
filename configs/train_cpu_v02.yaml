@@ -1,0 +1,49 @@
+# Конфигурация обучения для CPU (render_v02)
+model:
+  backbone_name: "convnext_tiny.fb_in22k_ft_in1k_384"
+  pretrained: true
+  drop_rate: 0.2
+  drop_path_rate: 0.2
+  num_defects: 4
+  num_components: 4
+
+data:
+  input_size: 384
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  batch_size: 16
+  num_workers: 0
+  use_weighted_sampler: true
+  fda_beta_limit: 0.08
+  fda_prob: 0.0
+
+loss:
+  component_weight: 0.3
+  component_label_smoothing: 0.1
+  pos_weight_clip: [1.0, 8.0]
+
+training:
+  seed: 42
+  mixed_precision: "no"
+  grad_clip_norm: 1.0
+  weight_decay: 0.05
+
+  phase1:
+    epochs: 1
+    lr_heads: 1.0e-3
+
+  phase2:
+    epochs: 3
+    warmup_epochs: 1
+    min_lr: 1.0e-6
+    llrd:
+      heads: 3.0e-4
+      stage4: 1.0e-4
+      stage3: 5.0e-5
+      stage2: 2.5e-5
+
+callbacks:
+  canary_patience: 6
+  shortcut_degradation_epochs: 3
+  gradcam_audit_every_n_epochs: 0
+  freq_check_max_drop: 0.10

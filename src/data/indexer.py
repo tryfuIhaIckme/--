@@ -12,7 +12,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional
 
-SCENE_RGB_RE = re.compile(r"^(?P<stem>scene_\d+_cam_\d+)_rgb\.png$", re.IGNORECASE)
+SCENE_RGB_RE = re.compile(
+    r"^(?P<stem>scene_\d+_cam_\d+)_rgb(?:_(?P<frame>\d+))?\.png$",
+    re.IGNORECASE,
+)
 TEST_RGB_RE = re.compile(r"^(?P<prefix>[a-zA-Z0-9]+)_Image\.png$", re.IGNORECASE)
 
 PREFIX_TO_COMPONENT = {
@@ -57,9 +60,10 @@ def scan_render_directory(root_dir: Path) -> List[RenderSceneRecord]:
         m_scene = SCENE_RGB_RE.match(fname)
         if m_scene:
             stem = m_scene.group("stem")
+            frame = m_scene.group("frame")
             parts = stem.split("_")
             scene_id = "_".join(parts[:2])
-            cam_id = "_".join(parts[2:4])
+            cam_id = f"{'_'.join(parts[2:4])}_{frame}" if frame else "_".join(parts[2:4])
 
             def _opt(suffix: str) -> Optional[Path]:
                 p = parent / f"{stem}_{suffix}"

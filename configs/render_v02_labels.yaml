@@ -1,0 +1,14 @@
+# Карта меток для папок без масок (_mask.png) в render_v02/
+# Порядок defect_vector:
+#   [rebar_exposure_corrosion, poorly_vibrated_concrete, brick_spalling_leschadki, mortar_joint_pustoshovka]
+# component_target: 0=rc_slab, 1=rc_beam, 2=rc_column, 3=brick_wall
+folders:
+  render_v01:
+    component_target: 3
+    defect_vector: [0.0, 0.0, 1.0, 0.0] # Разрушение кирпича лещадками
+  render_v02:
+    component_target: 2
+    defect_vector: [0.0, 1.0, 0.0, 0.0] # Раковины / непровибрированный бетон
+  render_v03:
+    component_target: 2
+    defect_vector: [0.0, 1.0, 0.0, 0.0] # Непровибрированный бетон
