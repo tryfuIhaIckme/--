@@ -34,7 +34,7 @@ st.set_page_config(
 )
 
 DEFECT_LABELS_RU = {
-    "rebar_exposure_corrosion": "Оголение и коррозия арматуры",
+    "rebar_exposure_corrosion": "Разрушение защитного слоя (и/или оголение арматуры)",
     "poorly_vibrated_concrete": "Раковины / непровибрированный бетон",
     "brick_spalling_leschadki": "Разрушение кирпича лещадками",
     "mortar_joint_pustoshovka": "Пустошовка кирпичной кладки",
@@ -49,7 +49,13 @@ COMPONENT_LABELS_RU = {
 
 
 @st.cache_resource
-def load_predictor(bundle_dir: str, device: str, enable_gradcam: bool) -> DefectPredictor:
+def load_predictor(
+    bundle_dir: str,
+    device: str,
+    enable_gradcam: bool,
+    bundle_mtime: float = 0.0,
+) -> DefectPredictor:
+    _ = bundle_mtime
     return DefectPredictor(bundle_dir=bundle_dir, device=device, enable_gradcam=enable_gradcam)
 
 
@@ -142,11 +148,17 @@ def tab_inference(bundle_dir: Path, device: str, enable_gradcam: bool) -> None:
         st.info("Загрузите фото или нажмите «Использовать Render_Test», чтобы увидеть пошаговый просчёт модели и карту Grad-CAM.")
         return
 
-    if not (bundle_dir / "model.onnx").exists():
+    onnx_file = bundle_dir / "model.onnx"
+    if not onnx_file.exists():
         st.error("Сначала соберите `deployment_bundle/` (кнопка в боковой панели или во вкладке «Обучение и тесты»).")
         return
 
-    predictor = load_predictor(str(bundle_dir), device, enable_gradcam)
+    predictor = load_predictor(
+        str(bundle_dir),
+        device,
+        enable_gradcam,
+        bundle_mtime=onnx_file.stat().st_mtime,
+    )
     t0 = time.perf_counter()
     result, overlay = predictor.predict(image, return_gradcam=enable_gradcam)
     elapsed_ms = (time.perf_counter() - t0) * 1000.0

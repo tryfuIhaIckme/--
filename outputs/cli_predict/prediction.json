@@ -1,33 +1,33 @@
 {
   "component": {
-    "label": "rc_column",
-    "confidence": 0.7043,
+    "label": "brick_wall",
+    "confidence": 0.7267,
     "probabilities": {
-      "rc_slab": 0.0512,
-      "rc_beam": 0.0636,
-      "rc_column": 0.7043,
-      "brick_wall": 0.181
+      "rc_slab": 0.0168,
+      "rc_beam": 0.016,
+      "rc_column": 0.2405,
+      "brick_wall": 0.7267
     }
   },
   "defects": {
     "probabilities": {
-      "rebar_exposure_corrosion": 0.3689,
-      "poorly_vibrated_concrete": 0.5501,
-      "brick_spalling_leschadki": 0.274,
-      "mortar_joint_pustoshovka": 0.3124
+      "rebar_exposure_corrosion": 0.1608,
+      "poorly_vibrated_concrete": 0.0274,
+      "brick_spalling_leschadki": 0.9944,
+      "mortar_joint_pustoshovka": 0.0035
     },
     "flags": {
       "rebar_exposure_corrosion": false,
-      "poorly_vibrated_concrete": true,
-      "brick_spalling_leschadki": false,
+      "poorly_vibrated_concrete": false,
+      "brick_spalling_leschadki": true,
       "mortar_joint_pustoshovka": false
     },
     "is_intact_normal": false,
     "winning_tiles": {
       "rebar_exposure_corrosion": 2,
-      "poorly_vibrated_concrete": 0,
+      "poorly_vibrated_concrete": 4,
       "brick_spalling_leschadki": 1,
-      "mortar_joint_pustoshovka": 4
+      "mortar_joint_pustoshovka": 1
     },
     "per_tile_probabilities": [
       {
@@ -36,14 +36,14 @@
         "box": [
           0,
           0,
-          2560,
-          1440
+          1920,
+          1080
         ],
         "probabilities": {
-          "rebar_exposure_corrosion": 0.1653,
-          "poorly_vibrated_concrete": 0.5501,
-          "brick_spalling_leschadki": 0.1986,
-          "mortar_joint_pustoshovka": 0.2585
+          "rebar_exposure_corrosion": 0.0726,
+          "poorly_vibrated_concrete": 0.0047,
+          "brick_spalling_leschadki": 0.8996,
+          "mortar_joint_pustoshovka": 0.0
         }
       },
       {
@@ -52,30 +52,30 @@
         "box": [
           0,
           0,
-          1536,
-          864
+          1152,
+          648
         ],
         "probabilities": {
-          "rebar_exposure_corrosion": 0.2045,
-          "poorly_vibrated_concrete": 0.4592,
-          "brick_spalling_leschadki": 0.274,
-          "mortar_joint_pustoshovka": 0.1448
+          "rebar_exposure_corrosion": 0.1476,
+          "poorly_vibrated_concrete": 0.0015,
+          "brick_spalling_leschadki": 0.9944,
+          "mortar_joint_pustoshovka": 0.0035
         }
       },
       {
         "tile_index": 2,
         "tile_kind": "local",
         "box": [
-          1024,
+          768,
           0,
-          2560,
-          864
+          1920,
+          648
         ],
         "probabilities": {
-          "rebar_exposure_corrosion": 0.3689,
-          "poorly_vibrated_concrete": 0.4783,
-          "brick_spalling_leschadki": 0.2023,
-          "mortar_joint_pustoshovka": 0.219
+          "rebar_exposure_corrosion": 0.1608,
+          "poorly_vibrated_concrete": 0.0207,
+          "brick_spalling_leschadki": 0.9524,
+          "mortar_joint_pustoshovka": 0.0007
         }
       },
       {
@@ -83,55 +83,53 @@
         "tile_kind": "local",
         "box": [
           0,
-          576,
-          1536,
-          1440
+          432,
+          1152,
+          1080
         ],
         "probabilities": {
-          "rebar_exposure_corrosion": 0.284,
-          "poorly_vibrated_concrete": 0.5027,
-          "brick_spalling_leschadki": 0.1728,
-          "mortar_joint_pustoshovka": 0.2156
+          "rebar_exposure_corrosion": 0.1454,
+          "poorly_vibrated_concrete": 0.0026,
+          "brick_spalling_leschadki": 0.9913,
+          "mortar_joint_pustoshovka": 0.0022
         }
       },
       {
         "tile_index": 4,
         "tile_kind": "local",
         "box": [
-          1024,
-          576,
-          2560,
-          1440
+          768,
+          432,
+          1920,
+          1080
         ],
         "probabilities": {
-          "rebar_exposure_corrosion": 0.2341,
-          "poorly_vibrated_concrete": 0.4791,
-          "brick_spalling_leschadki": 0.1723,
-          "mortar_joint_pustoshovka": 0.3124
+          "rebar_exposure_corrosion": 0.1603,
+          "poorly_vibrated_concrete": 0.0274,
+          "brick_spalling_leschadki": 0.9354,
+          "mortar_joint_pustoshovka": 0.0005
         }
       }
     ]
   },
   "mapped_categories": [
-    "rc_column: недостаточно провибрированный бетон / раковины"
+    "Стены из кирпича: разрушение лещадками"
   ],
   "uncertainty": {
-    "low_confidence": true,
+    "low_confidence": false,
     "is_ood": false,
-    "gray_zone_defects": [
-      "poorly_vibrated_concrete"
-    ],
-    "warning": "Низкая уверенность модели / Неизвестный тип конструкции — требуется верификация инженером."
+    "gray_zone_defects": [],
+    "warning": null
   },
   "gradcam": {
-    "target_defect": "poorly_vibrated_concrete",
-    "winning_tile_index": 0,
-    "winning_tile_kind": "global",
+    "target_defect": "brick_spalling_leschadki",
+    "winning_tile_index": 1,
+    "winning_tile_kind": "local",
     "winning_tile_box": [
       0,
       0,
-      2560,
-      1440
+      1152,
+      648
     ]
   }
 }

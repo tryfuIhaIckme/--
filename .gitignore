@@ -1,0 +1,5 @@
+# Large model files
+deployment_bundle/*.onnx.data
+deployment_bundle/*.safetensors
+outputs/**/*.safetensors
+outputs/*.safetensors
